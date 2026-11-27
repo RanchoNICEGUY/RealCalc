@@ -50,6 +50,15 @@ enum CalculatorModelId: String, CaseIterable, Sendable {
     var skinJSONRelativePath: String {
         "skins/\(rawValue).json"
     }
+
+    var requiredRomFilenames: [String] {
+        switch self {
+        case .ti84p: return ["Ti-84.rom"]
+        case .ti84pse: return ["ti84se.rom"]
+        case .ti84pcse: return ["ti84pcse.rom"]
+        case .nspire: return ["Boot1cx.img", "TI-NspireCXCAS-4.5.2.8.bin"]
+        }
+    }
 }
 
 struct CalculatorPaths {
@@ -78,6 +87,10 @@ struct CalculatorPaths {
         return base.appendingPathComponent("RealCalc", isDirectory: true)
     }
 
+    static var userRomsDirectoryURL: URL {
+        appSupportRootURL.appendingPathComponent("roms", isDirectory: true)
+    }
+
     static var stateDirectoryURL: URL {
         appSupportRootURL.appendingPathComponent("state", isDirectory: true)
     }
@@ -88,8 +101,68 @@ struct CalculatorPaths {
 
     static func ensureDirectories() {
         let fm = FileManager.default
+        try? fm.createDirectory(at: userRomsDirectoryURL, withIntermediateDirectories: true)
         try? fm.createDirectory(at: stateDirectoryURL, withIntermediateDirectories: true)
         try? fm.createDirectory(at: cacheDirectoryURL, withIntermediateDirectories: true)
+    }
+
+    static func resolveRomURL(filename: String) -> URL? {
+        ensureDirectories()
+        let fm = FileManager.default
+        let userCandidate = userRomsDirectoryURL.appendingPathComponent(filename)
+        if fm.fileExists(atPath: userCandidate.path) {
+            return userCandidate
+        }
+        // Case-insensitive match in user roms folder (e.g. ti-84.rom vs Ti-84.rom)
+        if let entries = try? fm.contentsOfDirectory(at: userRomsDirectoryURL, includingPropertiesForKeys: nil) {
+            if let matched = entries.first(where: { $0.lastPathComponent.caseInsensitiveCompare(filename) == .orderedSame }) {
+                return matched
+            }
+        }
+        let bundled = resourceURL("roms/\(filename)")
+        if fm.fileExists(atPath: bundled.path) {
+            return bundled
+        }
+        return nil
+    }
+
+    static func resolveNspireFlashSourceURL() -> URL? {
+        ensureDirectories()
+        let fm = FileManager.default
+        if let exact = resolveRomURL(filename: "TI-NspireCXCAS-4.5.2.8.bin") {
+            return exact
+        }
+        // Accept any user-supplied Nspire .bin flash image in user roms folder
+        if let entries = try? fm.contentsOfDirectory(at: userRomsDirectoryURL, includingPropertiesForKeys: nil),
+           let anyBin = entries.first(where: { $0.pathExtension.lowercased() == "bin" }) {
+            return anyBin
+        }
+        if fm.fileExists(atPath: nspireInitialFlashURL.path) {
+            return nspireInitialFlashURL
+        }
+        return nil
+    }
+
+    static func missingRomFilenames(for model: CalculatorModelId) -> [String] {
+        ensureDirectories()
+        let fm = FileManager.default
+        switch model {
+        case .ti84p, .ti84pse, .ti84pcse:
+            if fm.fileExists(atPath: liveSnapshotURL(for: model).path) {
+                return []
+            }
+            guard let name = model.requiredRomFilenames.first else { return [] }
+            return resolveRomURL(filename: name) == nil ? [name] : []
+        case .nspire:
+            var missing: [String] = []
+            if resolveRomURL(filename: "Boot1cx.img") == nil {
+                missing.append("Boot1cx.img")
+            }
+            if !fm.fileExists(atPath: mutableNspireFlashURL.path) && resolveNspireFlashSourceURL() == nil {
+                missing.append("TI-NspireCXCAS-4.5.2.8.bin")
+            }
+            return missing
+        }
     }
 
     static func liveSnapshotURL(for model: CalculatorModelId) -> URL {
@@ -100,8 +173,8 @@ struct CalculatorPaths {
         stateDirectoryURL.appendingPathComponent("nspire_flash.bin")
     }
 
-    static var nspireBoot1URL: URL {
-        resourceURL("roms/Boot1cx.img")
+    static var nspireBoot1URL: URL? {
+        resolveRomURL(filename: "Boot1cx.img")
     }
 
     static var nspireBundledFlashURL: URL {
@@ -127,8 +200,8 @@ struct CalculatorPaths {
         let src: URL
         if fm.fileExists(atPath: nspireInitialFlashURL.path) {
             src = nspireInitialFlashURL
-        } else if fm.fileExists(atPath: nspireBundledFlashURL.path) {
-            src = nspireBundledFlashURL
+        } else if let resolved = resolveNspireFlashSourceURL() {
+            src = resolved
         } else {
             return nil
         }

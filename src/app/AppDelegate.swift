@@ -140,7 +140,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, Calc
         pickerController?.showCentered()
     }
 
+    private func showMissingRomAlert(for model: CalculatorModelId, missingFiles: [String]) {
+        let romDir = CalculatorPaths.userRomsDirectoryURL
+        let fileList = missingFiles.map { "• \($0)" }.joined(separator: "\n")
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = "Missing ROM for \(model.displayName) / 缺少固件文件"
+        alert.informativeText = """
+        RealCalc ships without copyrighted TI ROMs. Please place the following file(s) into:
+        \(romDir.path)
+
+        \(fileList)
+        """
+        alert.addButton(withTitle: "Open ROMs Folder / 打开目录")
+        alert.addButton(withTitle: "Cancel / 取消")
+        NSApp.activate(ignoringOtherApps: true)
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn {
+            NSWorkspace.shared.open(romDir)
+        }
+    }
+
     private func openCalculator(model: CalculatorModelId) {
+        let missing = CalculatorPaths.missingRomFilenames(for: model)
+        if !missing.isEmpty {
+            showMissingRomAlert(for: model, missingFiles: missing)
+            if calculatorWindow == nil {
+                showPicker()
+            }
+            return
+        }
+
         guard let skin = SkinManager.shared.skin(for: model) else {
             NSLog("AppDelegate: failed to load skin for %@", model.rawValue)
             showPicker()

@@ -57,7 +57,8 @@ final class WabbitEngine: CalculatorEngineProtocol, @unchecked Sendable {
 
         CalculatorPaths.ensureDirectories()
         let cachePath = CalculatorPaths.cacheDirectoryURL.path
-        let romURL = CalculatorPaths.resourceURL(romRel)
+        let romFilename = URL(fileURLWithPath: romRel).lastPathComponent
+        let romURL = CalculatorPaths.resolveRomURL(filename: romFilename) ?? CalculatorPaths.resourceURL(romRel)
         let savURL = CalculatorPaths.liveSnapshotURL(for: model)
 
         let started: Bool = emuQueue.sync {
@@ -220,7 +221,10 @@ final class FirebirdEngine: CalculatorEngineProtocol, @unchecked Sendable {
         guard model == .nspire else { return false }
 
         CalculatorPaths.ensureDirectories()
-        let boot1URL = CalculatorPaths.nspireBoot1URL
+        guard let boot1URL = CalculatorPaths.nspireBoot1URL else {
+            NSLog("FirebirdEngine: missing Boot1cx.img")
+            return false
+        }
         guard let flashURL = CalculatorPaths.prepareNspireMutableFlash() else {
             NSLog("FirebirdEngine: failed to prepare mutable Nspire flash")
             return false
