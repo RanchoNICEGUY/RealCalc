@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>AppIcon 验收</title>
+<style>
+ body{background:#1c1c1e;color:#eee;font:14px -apple-system,sans-serif;padding:32px}
+ h2{font-weight:600;font-size:15px;color:#9a9aa0;margin:28px 0 12px}
+ .row{display:flex;align-items:flex-end;gap:24px}
+ figure{margin:0;text-align:center}
+ figure img{display:block}
+ figcaption{font-size:11px;color:#8a8a90;margin-top:6px}
+ .dock{background:rgba(255,255,255,.08);border-radius:22px;padding:10px;display:flex;gap:10px}
+</style>
+<h2>尺寸阶梯（原尺寸渲染）</h2>
+<div class="row" id="sizes"></div>
+<h2>模拟 Dock（64px 圆角 + 阴影）</h2>
+<div class="dock"><img src="png/AppIcon-64.png" width="64" height="64" style="border-radius:14px;box-shadow:0 6px 18px #0008"></div>
+<h2>大小对比</h2>
+<div class="row" id="cmp"></div>
+<script>
+const sz=[16,32,64,128,256,512,1024];
+document.getElementById('sizes').innerHTML=sz.map(s=>
+ `<figure><img src="png/AppIcon-${s}.png" width="${Math.min(s,256)}" height="${Math.min(s,256)}"><figcaption>${s}px${s>256?' (缩略)':''}</figcaption></figure>`).join('');
+document.getElementById('cmp').innerHTML=sz.slice(0,6).map(s=>
+ `<figure><img src="png/AppIcon-${s}.png" width="${s}" height="${s}"><figcaption>${s}</figcaption></figure>`).join('');
+</script>

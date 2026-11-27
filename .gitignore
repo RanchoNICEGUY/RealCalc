@@ -1,0 +1,29 @@
+# Copyrighted ROMs, firmware images & RAM snapshots (NEVER commit)
+*.rom
+*.ROM
+*.img
+*.bin
+*.sav
+resources/roms/*
+!resources/roms/.gitkeep
+resources/snapshots/*
+!resources/snapshots/.gitkeep
+
+# Build artifacts & bundles
+build/
+*.o
+*.a
+*.app/
+*.dmg
+
+# Upstream third-party repos (fetched via scripts/build_cores.sh)
+third_party/wabbitemu-android/
+third_party/firebird/
+third_party/wabbitemu-win/
+*.apk
+*.exe
+*.zip
+
+# macOS & editor clutter
+.DS_Store
+*.swp

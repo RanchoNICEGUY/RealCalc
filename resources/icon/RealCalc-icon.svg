@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2D323B"/>
+      <stop offset="55%" stop-color="#1D2027"/>
+      <stop offset="100%" stop-color="#14161B"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A515E" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#0E1014" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132D2A"/>
+      <stop offset="100%" stop-color="#0B1B24"/>
+    </linearGradient>
+    <linearGradient id="curveGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="blueKey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="lightKey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="darkKey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 100px transparent margin on all sides; 824x824 squircle body (rx=185) -->
+  <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#bodyGrad)"/>
+  <rect x="104" y="104" width="816" height="816" rx="181" ry="181" fill="none" stroke="url(#bezelGrad)" stroke-width="6"/>
+
+  <!-- Screen bezel -->
+  <rect x="184" y="176" width="656" height="296" rx="44" ry="44" fill="#090B0E" stroke="#3B424E" stroke-width="4"/>
+  <rect x="200" y="192" width="624" height="264" rx="30" ry="30" fill="url(#screenGrad)"/>
+
+  <!-- Subtle coordinate axes on screen -->
+  <line x1="224" y1="324" x2="800" y2="324" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="4"/>
+  <line x1="512" y1="210" x2="512" y2="438" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="4"/>
+
+  <!-- Bold graphing sine/wave curve readable even at 32px -->
+  <path d="M 226 368 C 296 226, 378 226, 456 324 C 534 422, 616 422, 694 278 C 728 216, 764 214, 796 248"
+        fill="none" stroke="url(#curveGrad)" stroke-width="20" stroke-linecap="round"/>
+
+  <!-- Top function bar dots -->
+  <rect x="200" y="502" width="110" height="36" rx="18" fill="#64748B"/>
+  <rect x="330" y="502" width="110" height="36" rx="18" fill="#64748B"/>
+  <rect x="460" y="502" width="110" height="36" rx="18" fill="#64748B"/>
+  <rect x="590" y="502" width="110" height="36" rx="18" fill="#64748B"/>
+  <rect x="720" y="502" width="104" height="36" rx="18" fill="#64748B"/>
+
+  <!-- Left modifier keys (2ND blue, ALPHA green, dark keys) -->
+  <rect x="200" y="566" width="136" height="62" rx="22" fill="url(#blueKey)"/>
+  <rect x="200" y="648" width="136" height="62" rx="22" fill="#34D399"/>
+  <rect x="200" y="730" width="136" height="62" rx="22" fill="url(#darkKey)"/>
+  <rect x="200" y="812" width="136" height="58" rx="22" fill="url(#darkKey)"/>
+
+  <!-- 3x4 high-contrast number keypad -->
+  <rect x="362" y="566" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="484" y="566" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="606" y="566" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+
+  <rect x="362" y="648" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="484" y="648" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="606" y="648" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+
+  <rect x="362" y="730" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="484" y="730" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+  <rect x="606" y="730" width="102" height="62" rx="22" fill="url(#lightKey)"/>
+
+  <rect x="362" y="812" width="224" height="58" rx="22" fill="url(#lightKey)"/>
+  <rect x="606" y="812" width="102" height="58" rx="22" fill="url(#lightKey)"/>
+
+  <!-- Right operators + tall ENTER key -->
+  <rect x="728" y="566" width="96" height="62" rx="22" fill="#94A3B8"/>
+  <rect x="728" y="648" width="96" height="62" rx="22" fill="#94A3B8"/>
+  <rect x="728" y="730" width="96" height="140" rx="26" fill="url(#blueKey)"/>
+</svg>

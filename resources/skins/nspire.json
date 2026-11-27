@@ -1,0 +1,725 @@
+{
+  "id": "nspire",
+  "displayName": "TI-Nspire CX CAS",
+  "engine": "firebird",
+  "skinImage": "nspire.png",
+  "keymapImage": null,
+  "imageWidth": 768,
+  "imageHeight": 1402,
+  "lcdRect": {
+    "x": 126,
+    "y": 145,
+    "w": 516,
+    "h": 376
+  },
+  "lcdPixelWidth": 320,
+  "lcdPixelHeight": 240,
+  "touchpadRect": {
+    "x": 244,
+    "y": 560,
+    "w": 280,
+    "h": 198
+  },
+  "keys": [
+    {
+      "label": "esc",
+      "group": 6,
+      "bit": 7,
+      "x": 98,
+      "y": 564,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "pad",
+      "group": 5,
+      "bit": 10,
+      "x": 98,
+      "y": 636,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "tab",
+      "group": 6,
+      "bit": 9,
+      "x": 98,
+      "y": 710,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "on",
+      "group": 0,
+      "bit": 9,
+      "x": 588,
+      "y": 564,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "doc",
+      "group": 6,
+      "bit": 3,
+      "x": 588,
+      "y": 636,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "menu",
+      "group": 6,
+      "bit": 5,
+      "x": 588,
+      "y": 710,
+      "w": 84,
+      "h": 48,
+      "keymapRGB": null
+    },
+    {
+      "label": "ctrl",
+      "group": 7,
+      "bit": 9,
+      "x": 98,
+      "y": 812,
+      "w": 82,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "shift",
+      "group": 7,
+      "bit": 8,
+      "x": 238,
+      "y": 812,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "var",
+      "group": 5,
+      "bit": 1,
+      "x": 448,
+      "y": 812,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "del",
+      "group": 5,
+      "bit": 9,
+      "x": 588,
+      "y": 812,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "=",
+      "group": 4,
+      "bit": 7,
+      "x": 98,
+      "y": 884,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "trig",
+      "group": 1,
+      "bit": 9,
+      "x": 162,
+      "y": 884,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "^",
+      "group": 4,
+      "bit": 9,
+      "x": 98,
+      "y": 952,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "x^2",
+      "group": 2,
+      "bit": 9,
+      "x": 162,
+      "y": 952,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "e^x",
+      "group": 3,
+      "bit": 9,
+      "x": 98,
+      "y": 1018,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "10^x",
+      "group": 1,
+      "bit": 10,
+      "x": 162,
+      "y": 1018,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "(",
+      "group": 5,
+      "bit": 5,
+      "x": 98,
+      "y": 1086,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": ")",
+      "group": 5,
+      "bit": 3,
+      "x": 162,
+      "y": 1086,
+      "w": 60,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "7",
+      "group": 3,
+      "bit": 7,
+      "x": 238,
+      "y": 884,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "8",
+      "group": 6,
+      "bit": 6,
+      "x": 342,
+      "y": 884,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "9",
+      "group": 3,
+      "bit": 3,
+      "x": 448,
+      "y": 884,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "4",
+      "group": 2,
+      "bit": 7,
+      "x": 238,
+      "y": 952,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "5",
+      "group": 5,
+      "bit": 6,
+      "x": 342,
+      "y": 952,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "6",
+      "group": 2,
+      "bit": 3,
+      "x": 448,
+      "y": 952,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "1",
+      "group": 1,
+      "bit": 7,
+      "x": 238,
+      "y": 1018,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "2",
+      "group": 6,
+      "bit": 4,
+      "x": 342,
+      "y": 1018,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "3",
+      "group": 1,
+      "bit": 3,
+      "x": 448,
+      "y": 1018,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "0",
+      "group": 0,
+      "bit": 7,
+      "x": 238,
+      "y": 1086,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": ".",
+      "group": 5,
+      "bit": 4,
+      "x": 342,
+      "y": 1086,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "(-)",
+      "group": 0,
+      "bit": 3,
+      "x": 448,
+      "y": 1086,
+      "w": 84,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "templates",
+      "group": 5,
+      "bit": 8,
+      "x": 552,
+      "y": 884,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "catalog",
+      "group": 5,
+      "bit": 7,
+      "x": 614,
+      "y": 884,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "×",
+      "group": 4,
+      "bit": 8,
+      "x": 552,
+      "y": 952,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "÷",
+      "group": 3,
+      "bit": 8,
+      "x": 614,
+      "y": 952,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "+",
+      "group": 6,
+      "bit": 2,
+      "x": 552,
+      "y": 1018,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "-",
+      "group": 5,
+      "bit": 2,
+      "x": 614,
+      "y": 1018,
+      "w": 58,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "enter",
+      "group": 0,
+      "bit": 1,
+      "x": 552,
+      "y": 1086,
+      "w": 120,
+      "h": 46,
+      "keymapRGB": null
+    },
+    {
+      "label": "EE",
+      "group": 2,
+      "bit": 8,
+      "x": 98,
+      "y": 1154,
+      "w": 54,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "A",
+      "group": 4,
+      "bit": 6,
+      "x": 176,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "B",
+      "group": 4,
+      "bit": 5,
+      "x": 236,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "C",
+      "group": 4,
+      "bit": 4,
+      "x": 296,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "D",
+      "group": 4,
+      "bit": 2,
+      "x": 362,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "E",
+      "group": 4,
+      "bit": 1,
+      "x": 428,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "F",
+      "group": 4,
+      "bit": 0,
+      "x": 492,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "G",
+      "group": 3,
+      "bit": 6,
+      "x": 554,
+      "y": 1154,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "?!",
+      "group": 0,
+      "bit": 8,
+      "x": 616,
+      "y": 1154,
+      "w": 56,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "π",
+      "group": 1,
+      "bit": 8,
+      "x": 98,
+      "y": 1199,
+      "w": 54,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "H",
+      "group": 3,
+      "bit": 5,
+      "x": 176,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "I",
+      "group": 3,
+      "bit": 4,
+      "x": 236,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "J",
+      "group": 3,
+      "bit": 2,
+      "x": 296,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "K",
+      "group": 3,
+      "bit": 1,
+      "x": 362,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "L",
+      "group": 3,
+      "bit": 0,
+      "x": 428,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "M",
+      "group": 2,
+      "bit": 6,
+      "x": 492,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "N",
+      "group": 2,
+      "bit": 5,
+      "x": 554,
+      "y": 1199,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "flag",
+      "group": 6,
+      "bit": 0,
+      "x": 616,
+      "y": 1199,
+      "w": 56,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": ",",
+      "group": 7,
+      "bit": 10,
+      "x": 98,
+      "y": 1244,
+      "w": 54,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "O",
+      "group": 2,
+      "bit": 4,
+      "x": 176,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "P",
+      "group": 2,
+      "bit": 2,
+      "x": 236,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "Q",
+      "group": 2,
+      "bit": 1,
+      "x": 296,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "R",
+      "group": 2,
+      "bit": 0,
+      "x": 362,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "S",
+      "group": 1,
+      "bit": 6,
+      "x": 428,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "T",
+      "group": 1,
+      "bit": 5,
+      "x": 492,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "U",
+      "group": 1,
+      "bit": 4,
+      "x": 554,
+      "y": 1244,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "ret",
+      "group": 0,
+      "bit": 0,
+      "x": 616,
+      "y": 1244,
+      "w": 56,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "V",
+      "group": 1,
+      "bit": 2,
+      "x": 176,
+      "y": 1288,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "W",
+      "group": 1,
+      "bit": 1,
+      "x": 236,
+      "y": 1288,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "X",
+      "group": 1,
+      "bit": 0,
+      "x": 296,
+      "y": 1288,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "Y",
+      "group": 0,
+      "bit": 6,
+      "x": 362,
+      "y": 1288,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "Z",
+      "group": 0,
+      "bit": 5,
+      "x": 428,
+      "y": 1288,
+      "w": 44,
+      "h": 36,
+      "keymapRGB": null
+    },
+    {
+      "label": "space",
+      "group": 0,
+      "bit": 4,
+      "x": 492,
+      "y": 1288,
+      "w": 106,
+      "h": 36,
+      "keymapRGB": null
+    }
+  ]
+}
